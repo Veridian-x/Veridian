@@ -109,11 +109,11 @@ export default function HomePage() {
           </div>
           <h2 className="text-3xl font-bold text-white mb-4">Open-Source &amp; Permissionless</h2>
           <p className="text-gray-400 mb-8">
-            Supply-Link is MIT-licensed. Fork it, extend it, deploy your own instance.
+            Veridian is MIT-licensed. Fork it, extend it, deploy your own instance.
             The contract code is public and auditable on-chain.
           </p>
           <a
-            href="https://github.com/supply-link/supply-link"
+            href="https://github.com/veridian-protocol/veridian"
             target="_blank"
             rel="noopener noreferrer"
           >

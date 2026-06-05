@@ -9,14 +9,14 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 
 export const metadata: Metadata = {
   title: {
-    default: "Supply-Link | Blockchain Supply Chain Tracker",
-    template: "%s | Supply-Link",
+    default: "Veridian | Blockchain Supply Chain Tracker",
+    template: "%s | Veridian",
   },
   description:
     "Transparent, tamper-proof product tracking from origin to consumer — anchored immutably on the Stellar blockchain.",
-  keywords: ["supply chain", "blockchain", "stellar", "soroban", "product tracking", "transparency"],
+  keywords: ["supply chain", "blockchain", "stellar", "soroban", "product tracking", "transparency", "veridian"],
   openGraph: {
-    title: "Supply-Link",
+    title: "Veridian",
     description: "Transparent, tamper-proof supply chain tracking on Stellar",
     type: "website",
   },
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Navbar />
             <main className="flex-1">{children}</main>
             <footer className="border-t border-gray-800 py-6 text-center text-xs text-gray-600">
-              Supply-Link — Open-source supply chain transparency on{" "}
+              Veridian — Open-source supply chain transparency on{" "}
               <a href="https://stellar.org" target="_blank" rel="noopener noreferrer" className="text-brand-500 hover:text-brand-400">
                 Stellar
               </a>

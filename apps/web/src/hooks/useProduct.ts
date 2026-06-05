@@ -3,43 +3,29 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Product, SupplyChainEvent } from "@/types";
 
-async function fetchProduct(productId: string): Promise<Product> {
-  const res = await fetch(`/api/products/${productId}`);
-  if (!res.ok) throw new Error("Product not found");
-  return res.json();
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+
+async function get<T>(path: string): Promise<T> {
+  const res = await fetch(`${API}/api/v1${path}`);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json() as Promise<T>;
 }
 
-async function fetchAllProducts(): Promise<Product[]> {
-  const res = await fetch("/api/products");
-  if (!res.ok) throw new Error("Failed to fetch products");
-  return res.json();
-}
-
-async function createProduct(data: Partial<Product>): Promise<Product> {
-  const res = await fetch("/api/products", {
-    method: "POST",
+async function post<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(`${API}/api/v1${path}`, {
+    method:  "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body:    JSON.stringify(body),
   });
-  if (!res.ok) throw new Error("Failed to register product");
-  return res.json();
-}
-
-async function addEvent(productId: string, event: Partial<SupplyChainEvent>): Promise<SupplyChainEvent> {
-  const res = await fetch(`/api/events`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ productId, ...event }),
-  });
-  if (!res.ok) throw new Error("Failed to record event");
-  return res.json();
+  if (!res.ok) throw new Error(await res.text());
+  return res.json() as Promise<T>;
 }
 
 export function useProduct(productId: string) {
   return useQuery({
     queryKey: ["product", productId],
-    queryFn: () => fetchProduct(productId),
-    enabled: !!productId,
+    queryFn:  () => get<Product>(`/products/${productId}`),
+    enabled:  !!productId,
     staleTime: 30_000,
   });
 }
@@ -47,7 +33,7 @@ export function useProduct(productId: string) {
 export function useProducts() {
   return useQuery({
     queryKey: ["products"],
-    queryFn: fetchAllProducts,
+    queryFn:  () => get<Product[]>("/products"),
     staleTime: 60_000,
   });
 }
@@ -55,8 +41,8 @@ export function useProducts() {
 export function useRegisterProduct() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: createProduct,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["products"] }),
+    mutationFn: (data: Partial<Product>) => post<Product>("/products", data),
+    onSuccess:  () => qc.invalidateQueries({ queryKey: ["products"] }),
   });
 }
 
@@ -64,7 +50,7 @@ export function useRecordEvent() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ productId, event }: { productId: string; event: Partial<SupplyChainEvent> }) =>
-      addEvent(productId, event),
+      post<SupplyChainEvent>("/events", { productId, ...event }),
     onSuccess: (_, { productId }) => {
       qc.invalidateQueries({ queryKey: ["product", productId] });
       qc.invalidateQueries({ queryKey: ["products"] });

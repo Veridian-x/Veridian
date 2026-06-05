@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Deploys the supply_tracker Soroban contract to the configured Stellar network.
+ * Veridian — deploy the supply_tracker Soroban contract to Stellar.
  *
  * Prerequisites:
  *   - stellar-cli installed and in PATH
@@ -17,7 +17,7 @@ const fs           = require("fs");
 
 const WASM_PATH = path.join(
   __dirname,
-  "../apps/contracts/supply_tracker/target/wasm32-unknown-unknown/release/supply_tracker.wasm"
+  "../contracts/supply_tracker/target/wasm32-unknown-unknown/release/supply_tracker.wasm"
 );
 
 const network  = process.argv.includes("--network")
@@ -45,14 +45,19 @@ try {
   const contractId = uploadOut.trim();
   console.log(`Contract deployed: ${contractId}`);
 
-  // Write contract ID to .env.local for the Next.js app
-  const envPath = path.join(__dirname, "../apps/web/.env.local");
-  let envContent = fs.existsSync(envPath) ? fs.readFileSync(envPath, "utf8") : "";
-  envContent = envContent.replace(/^NEXT_PUBLIC_SUPPLY_TRACKER_CONTRACT_ID=.*/m, "");
-  envContent += `\nNEXT_PUBLIC_SUPPLY_TRACKER_CONTRACT_ID=${contractId}\n`;
-  fs.writeFileSync(envPath, envContent.trim() + "\n");
-
-  console.log(`Contract ID written to apps/web/.env.local`);
+  // Write contract ID to both env files
+  const targets = [
+    path.join(__dirname, "../apps/web/.env.local"),
+    path.join(__dirname, "../apps/api/.env.local"),
+  ];
+  for (const envPath of targets) {
+    let content = fs.existsSync(envPath) ? fs.readFileSync(envPath, "utf8") : "";
+    const key = envPath.includes("apps/web") ? "NEXT_PUBLIC_SUPPLY_TRACKER_CONTRACT_ID" : "SUPPLY_TRACKER_CONTRACT_ID";
+    content = content.replace(new RegExp(`^${key}=.*`, "m"), "");
+    content += `\n${key}=${contractId}\n`;
+    fs.writeFileSync(envPath, content.trim() + "\n");
+    console.log(`  → ${key} written to ${path.relative(process.cwd(), envPath)}`);
+  }
 } catch (err) {
   console.error("Deployment failed:", err.message);
   process.exit(1);

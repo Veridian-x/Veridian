@@ -25,7 +25,7 @@ export function Navbar() {
             <Link2 className="w-4 h-4 text-white rotate-45" />
           </div>
           <span className="font-bold text-lg text-white tracking-tight">
-            Supply<span className="text-brand-400">-Link</span>
+            Veri<span className="text-brand-400">dian</span>
           </span>
           <span className="hidden sm:inline text-xs text-gray-600 bg-gray-800 px-2 py-0.5 rounded-full font-mono">
             testnet
