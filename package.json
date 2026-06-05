@@ -1,0 +1,26 @@
+{
+  "name": "supply-link",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, blockchain-based supply chain tracker anchored on the Stellar network",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "test": "npm run test --workspace=apps/web && npm run test --workspace=apps/contracts",
+    "lint": "npm run lint --workspace=apps/web",
+    "contracts:build": "cd apps/contracts/supply_tracker && cargo build --target wasm32-unknown-unknown --release",
+    "contracts:test": "cd apps/contracts/supply_tracker && cargo test",
+    "contracts:deploy": "node scripts/deploy-contracts.js",
+    "setup": "node scripts/setup.js"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
