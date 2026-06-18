@@ -6,8 +6,8 @@ const fs   = require("fs");
 const path = require("path");
 
 const targets = [
-  ["apps/web/.env.example",  "apps/web/.env.local"],
-  ["apps/api/.env.example",  "apps/api/.env.local"],
+  ["frontend/.env.example",  "frontend/.env.local"],
+  ["backend/.env.example",  "backend/.env.local"],
 ];
 
 for (const [src, dest] of targets) {

@@ -1,1 +1,1 @@
-export { registerProduct, recordEvent, getProductHistory, verifyProduct } from "../../../apps/web/src/lib/soroban/supply-tracker";
+export { registerProduct, recordEvent, getProductHistory, verifyProduct } from "../../../frontend/src/lib/soroban/supply-tracker";

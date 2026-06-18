@@ -47,12 +47,12 @@ try {
 
   // Write contract ID to both env files
   const targets = [
-    path.join(__dirname, "../apps/web/.env.local"),
-    path.join(__dirname, "../apps/api/.env.local"),
+    path.join(__dirname, "../frontend/.env.local"),
+    path.join(__dirname, "../backend/.env.local"),
   ];
   for (const envPath of targets) {
     let content = fs.existsSync(envPath) ? fs.readFileSync(envPath, "utf8") : "";
-    const key = envPath.includes("apps/web") ? "NEXT_PUBLIC_SUPPLY_TRACKER_CONTRACT_ID" : "SUPPLY_TRACKER_CONTRACT_ID";
+    const key = envPath.includes("frontend") ? "NEXT_PUBLIC_SUPPLY_TRACKER_CONTRACT_ID" : "SUPPLY_TRACKER_CONTRACT_ID";
     content = content.replace(new RegExp(`^${key}=.*`, "m"), "");
     content += `\n${key}=${contractId}\n`;
     fs.writeFileSync(envPath, content.trim() + "\n");

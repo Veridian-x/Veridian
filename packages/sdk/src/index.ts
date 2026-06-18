@@ -1,6 +1,6 @@
 /**
- * @supply-link/sdk
- * Typed client wrappers for the Supply-Link Soroban contract.
+ * @veridian/sdk
+ * Typed client wrappers for the Veridian supply_tracker Soroban contract.
  * Import from the web app via tsconfig path alias.
  */
 
